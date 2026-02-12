@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>駿達文具店 - 太子專業文具打印服務</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Store Photo Banner */
+        .store-banner {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .store-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .banner-overlay h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-overlay p {
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Section Styles */
+        section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .intro-content {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #555;
+            text-align: justify;
+        }
+
+        .intro-highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .intro-highlight h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Location Section */
+        .location-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .location-section h2 {
+            color: white;
+        }
+
+        .location-section h2::after {
+            background: white;
+        }
+
+        .location-content {
+            font-size: 1.1rem;
+            line-height: 2;
+            margin-top: 1.5rem;
+        }
+
+        /* Products Section */
+        .products-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .product-category {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .product-category h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .product-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .product-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services Section */
+        .services-detailed {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .service-category {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f093fb15 0%, #f5576c15 100%);
+            border-radius: 10px;
+        }
+
+        .service-category h3 {
+            color: #f5576c;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-detail {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #f5576c;
+        }
+
+        .service-detail h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Features Section */
+        .features-detailed {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .features-detailed h2 {
+            color: white;
+        }
+
+        .features-detailed h2::after {
+            background: white;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-box p {
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Target Audience Section */
+        .audience-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .audience-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .audience-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .audience-card h3 {
+            color: #667eea;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: #f8f9fa;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+        }
+
+        .testimonial-intro {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .check-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .check-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .check-icon {
+            color: #28a745;
+            font-size: 1.5rem;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .mission-section h2 {
+            color: white;
+        }
+
+        .mission-section h2::after {
+            background: white;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .mission-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .mission-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .advantage-item {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .advantage-item h4 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Future Plans Section */
+        .future-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .future-section h2 {
+            color: white;
+        }
+
+        .future-section h2::after {
+            background: white;
+        }
+
+        .future-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .future-list li {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .contact-info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .contact-info-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .info-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #f5576c;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Map Section */
+        .map-section {
+            margin: 3rem 0;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .store-banner {
+                height: 300px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .product-list,
+            .audience-grid,
+            .check-list,
+            .mission-grid,
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .banner-overlay h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>📝 駿達文具店</h1>
+        <p>Chun Tat Stationery - 太子區專業文具及打印服務 ✨</p>
+    </header>
+
+    <!-- Store Photo Banner -->
+    <div class="store-banner">
+        <img src="store-photo.jpg" alt="駿達文具店店面">
+        <div class="banner-overlay">
+            <h2>🏪 歡迎光臨駿達文具店</h2>
+            <p>位於太子嘉福中心 | 提供齊全文具用品及專業打印服務</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <h2 class="section-title">🏪 駿達文具店簡介</h2>
+            <div class="intro-content">
+                <p><strong>駿達文具店</strong>座落於香港九龍太子區繁華的嘉福中心地下，是區內深受歡迎的一站式文具及打印服務專門店。自開業以來，我們一直秉持「專業、快捷、優質」的服務理念，為太子及鄰近地區的居民、學生、上班族及商業客戶提供全面的文具用品及打印複印服務。</p>
+            </div>
+            <div class="intro-highlight">
+                <h3>💼 我們的服務理念</h3>
+                <p>「專業、快捷、優質」- 為每位顧客提供最滿意的服務體驗</p>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section class="location-section">
+            <h2 class="section-title">📍 地理位置優越</h2>
+            <div class="location-content">
+                <p>本店位於<strong>港鐵太子站D出口步行僅需2分鐘</strong>，交通極為便利。嘉福中心位處旺角與太子交界，人流暢旺，是區內重要的商業及民生集中地。</p>
+                <p>無論您是居住在附近的居民，或是途經此地的上班族、學生，都能輕鬆到達我們的店舖。優越的地理位置使我們成為區內最方便的文具及打印服務供應商。</p>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <h2 class="section-title">🛍️ 產品種類齊全</h2>
+            
+            <div class="product-category">
+                <h3>📋 辦公文具系列</h3>
+                <div class="product-list">
+                    <div class="product-item">
+                        <strong>各類書寫工具</strong>
+                        <p>原子筆、鉛筆、螢光筆、白板筆等</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>辦公用紙</strong>
+                        <p>影印紙、便條紙、文件夾、文件袋</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>桌面文具</strong>
+                        <p>釘書機、打孔機、剪刀、膠水、膠紙</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>檔案整理</strong>
+                        <p>文件夾、資料冊、風琴袋、索引分類</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-category">
+                <h3>🎒 學生用品系列</h3>
+                <div class="product-list">
+                    <div class="product-item">
+                        <strong>學習文具</strong>
+                        <p>筆記本、練習簿、草稿紙、間尺</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>美術用品</strong>
+                        <p>顏色筆、水彩筆、畫簿、畫板</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>數學工具</strong>
+                        <p>計算機、圓規、量角器、三角尺</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>書包配件</strong>
+                        <p>筆袋、書套、姓名貼紙</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-category">
+                <h3>🎨 專業用品系列</h3>
+                <div class="product-list">
+                    <div class="product-item">
+                        <strong>繪圖工具</strong>
+                        <p>專業畫筆、素描本、繪圖板</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>設計用品</strong>
+                        <p>色卡、切割墊、美工刀</p>
+                    </div>
+                    <div class="product-item">
+                        <strong>標籤貼紙</strong>
+                        <p>各類標籤紙、貼紙、標價貼</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-detailed">
+            <h2 class="section-title">🖨️ 專業打印服務</h2>
+            
+            <div class="service-category">
+                <h3>打印複印服務</h3>
+                <div class="service-detail">
+                    <h4>黑白打印</h4>
+                    <p>A4/A3 尺寸，清晰銳利，適合日常文件、報告打印</p>
+                </div>
+                <div class="service-detail">
+                    <h4>彩色打印</h4>
+                    <p>高品質色彩輸出，色彩飽滿，適合圖片、海報、宣傳品</p>
+                </div>
+                <div class="service-detail">
+                    <h4>影印服務</h4>
+                    <p>快速複印，大量訂單優惠，支援雙面影印</p>
+                </div>
+                <div class="service-detail">
+                    <h4>掃描服務</h4>
+                    <p>文件數碼化，支援PDF、JPG等多種格式</p>
+                </div>
+            </div>
+
+            <div class="service-category">
+                <h3>文件裝訂服務</h3>
+                <div class="service-detail">
+                    <h4>膠裝裝訂</h4>
+                    <p>專業精美，適合報告、論文、畢業作品</p>
+                </div>
+                <div class="service-detail">
+                    <h4>釘裝裝訂</h4>
+                    <p>快速便捷，適合日常文件、會議資料</p>
+                </div>
+                <div class="service-detail">
+                    <h4>騎馬釘</h4>
+                    <p>適合小冊子、宣傳單張、雜誌排版</p>
+                </div>
+                <div class="service-detail">
+                    <h4>螺旋裝訂</h4>
+                    <p>可平放翻閱，方便實用，適合教材、手冊</p>
+                </div>
+            </div>
+
+            <div class="service-category">
+                <h3>設計印刷服務
